@@ -1,4 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Varun Pant</title><link>https://varunpant.com/</link><description>Recent content on Varun Pant</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><managingEditor>varun@varunpant.com (Varun Pant)</managingEditor><webMaster>varun@varunpant.com (Varun Pant)</webMaster><lastBuildDate>Sat, 25 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://varunpant.com/feed.xml" rel="self" type="application/rss+xml"/><item><title>Privacy Policy</title><link>https://varunpant.com/privacy/</link><pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate><guid>https://varunpant.com/privacy/</guid><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Varun Pant</title><link>https://varunpant.com/</link><description>Recent content on Varun Pant</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><managingEditor>varun@varunpant.com (Varun Pant)</managingEditor><webMaster>varun@varunpant.com (Varun Pant)</webMaster><lastBuildDate>Fri, 04 Sep 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://varunpant.com/feed.xml" rel="self" type="application/rss+xml"/><item><title>Gita — Privacy Policy</title><link>https://varunpant.com/gita/privacy/</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><guid>https://varunpant.com/gita/privacy/</guid><description>
+Privacy policy for the Gita app. No data is collected, transmitted or shared.</description></item><item><title>Gita — Support</title><link>https://varunpant.com/gita/support/</link><pubDate>Fri, 04 Sep 2026 00:00:00 +0000</pubDate><guid>https://varunpant.com/gita/support/</guid><description>
+Help and answers for the Gita app — reading, search, bookmarks, progress, widgets and settings.</description></item><item><title>Privacy Policy</title><link>https://varunpant.com/privacy/</link><pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate><guid>https://varunpant.com/privacy/</guid><description>
 &lt;p&gt;&lt;em&gt;Last updated: July 25, 2026&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;This policy covers &lt;strong&gt;this website only&lt;/strong&gt; — the blog at varunpant.com.&lt;/p&gt;
 &lt;p&gt;It does &lt;strong&gt;not&lt;/strong&gt; cover any app. Apps are separate products, distributed through
@@ -167,11 +169,11 @@ Python Code
 &lt;/h2&gt;
 &lt;p&gt;Camera overlay app for drawing and tracing. Overlay any image onto your live camera feed and trace directly onto paper, canvas, wood, or any surface. Supports AR-assisted tracing for larger surfaces.&lt;/p&gt;
 &lt;p&gt;Available on the &lt;a href="https://apps.apple.com/app/arttracer"&gt;App Store&lt;/a&gt; | &lt;a href="https://varunpant.com/arttracer/"&gt;More Info&lt;/a&gt; | &lt;a href="https://varunpant.com/arttracer/support/"&gt;Support&lt;/a&gt; | &lt;a href="https://varunpant.com/arttracer/privacy/"&gt;Privacy&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id="rigveda"&gt;
-RigVeda
-&lt;a href="#rigveda" class="h-anchor" aria-hidden="true"&gt;#&lt;/a&gt;
+&lt;h2 id="gita"&gt;
+&lt;a href="https://varunpant.com/gita/"&gt;Gita&lt;/a&gt;
+&lt;a href="#gita" class="h-anchor" aria-hidden="true"&gt;#&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Explore the ancient hymns of the Rig Veda on your iPhone or iPad. Browse all 10 Mandals, 1,028 Suktas, and 10,552 Mantras with Sanskrit text and English translations. Bookmark your favourite verses and read offline.&lt;/p&gt;</description></item><item><title>web crawling or scraping using scrapy in python</title><link>https://varunpant.com/posts/web-crawling-or-scraping-using-scrapy-in-python/</link><pubDate>Sun, 02 Dec 2018 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/web-crawling-or-scraping-using-scrapy-in-python/</guid><description>
+&lt;p&gt;The whole Bhagavad Gita — all 700 verses, all 18 chapters — in the original Sanskrit, with translation, meaning and every word explained, in Hindi and English. Search offline, bookmark what speaks to you, and keep your own progress. Free, with no account, no ads and no tracking.&lt;/p&gt;</description></item><item><title>web crawling or scraping using scrapy in python</title><link>https://varunpant.com/posts/web-crawling-or-scraping-using-scrapy-in-python/</link><pubDate>Sun, 02 Dec 2018 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/web-crawling-or-scraping-using-scrapy-in-python/</guid><description>
 &lt;p&gt;Scrapy is a very popular web scraping/crawling framework, I have been using it for quite some time now.&lt;/p&gt;
 &lt;p&gt;In this post, I will demonstrate creating a very basic web crawler.&lt;/p&gt;
 &lt;h3 id="install-scrapy"&gt;

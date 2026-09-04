@@ -10,6 +10,12 @@ Camera overlay app for drawing and tracing. Overlay any image onto your live cam
 
 Available on the [App Store](https://apps.apple.com/app/arttracer) | [More Info](/arttracer) | [Support](/arttracer/support) | [Privacy](/arttracer/privacy)
 
+## [Gita](/gita)
+
+The whole Bhagavad Gita — all 700 verses, all 18 chapters — in the original Sanskrit, with translation, meaning and every word explained, in Hindi and English. Search offline, bookmark what speaks to you, and keep your own progress. Free, with no account, no ads and no tracking.
+
+[More Info](/gita) | [Support](/gita/support) | [Privacy](/gita/privacy)
+
 ## RigVeda
 
 Explore the ancient hymns of the Rig Veda on your iPhone or iPad. Browse all 10 Mandals, 1,028 Suktas, and 10,552 Mantras with Sanskrit text and English translations. Bookmark your favourite verses and read offline.
