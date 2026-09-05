@@ -22,7 +22,7 @@ app — headings, menus and numerals — not just the verse.
 
 ### What are the gold rings in the contents?
 
-They mark the twenty-five verses people quote most often, such as 2.47 and 18.66. The
+They mark the verses people quote most often, such as 2.47 and 18.66. The
 ring is about the verse, not about you. Your own progress is shown by how the circle
 is filled.
 
