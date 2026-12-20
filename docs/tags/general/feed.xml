@@ -21,7 +21,15 @@ Timeseries financial forecasting
 &lt;p&gt;Select &amp;ldquo;Link New Service&amp;rdquo;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;Tap the Apple Music icon&lt;/p&gt;</description></item><item><title>Gheat Java – Heat maps</title><link>https://varunpant.com/posts/gheat-java-heat-maps/</link><pubDate>Fri, 24 Jan 2014 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/gheat-java-heat-maps/</guid><description>
+&lt;p&gt;Tap the Apple Music icon&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;You will be prompted to enable the Apple Music skill and asked to sign into Apple account and provide access.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Finally choose Apple Music as the default music service.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;</description></item><item><title>Gheat Java – Heat maps</title><link>https://varunpant.com/posts/gheat-java-heat-maps/</link><pubDate>Fri, 24 Jan 2014 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/gheat-java-heat-maps/</guid><description>
 &lt;p&gt;&lt;a href="https://varunpant.com/resources/heat_map_2.jpg"&gt;&lt;img src="https://varunpant.com/resources/heat_map_thumb.jpg" alt="heat_map" title="heat_map"&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;A &lt;strong&gt;heat map&lt;/strong&gt; is a graphical representation of data where the individual values contained in a &lt;a href="http://en.wikipedia.org/wiki/Matrix_%28mathematics%29"&gt;matrix&lt;/a&gt; are represented as colors.&lt;/p&gt;
 &lt;p&gt;This article will attempt to explain the process of creating and using &lt;a href="https://github.com/varunpant/GHEAT-JAVA"&gt;GHEAT-JAVA&lt;/a&gt;, which is a port of famous aspen based &lt;a href="https://code.google.com/p/gheat/"&gt;gheat&lt;/a&gt; and took great inspiration from &lt;a href="http://www.codeproject.com/Articles/88956/GHeat-NET"&gt;Gheat.net&lt;/a&gt;&lt;/p&gt;

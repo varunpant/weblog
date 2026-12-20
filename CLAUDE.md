@@ -7,7 +7,8 @@ committed to git and served directly by GitHub Pages.
 
 | Piece | Value |
 |---|---|
-| Generator | Hugo `v0.164.0+extended` (extended is **required** — the theme compiles SCSS via `css.Sass`) |
+| Generator | Hugo `v0.172.4` (Homebrew build) |
+| Sass | **Dart Sass is required** (`brew install sass/sass/sass`, taps `sass/sass` + `dart-lang/dart`, both trusted). Newer Hugo no longer bundles LibSass, and the theme compiles SCSS via `css.Sass`. Without `sass` on PATH every page fails to render. |
 | Theme | `hello-friend` (git submodule) |
 | Config | `config.toml` (TOML, single file — no `config/` dir) |
 | Output dir | `docs/` (`publishDir` in `config.toml`) |
@@ -157,7 +158,14 @@ matter, which makes Hugo look in `layouts/<app>/` before `layouts/_default/`
 When adding an app, list it in `content/showcase.md` and add it to the app-policy
 list in `content/privacy.md`.
 
-## Known build warnings (non-blocking, as of Hugo 0.164.0)
+## Known build warnings (non-blocking, as of Hugo 0.172.4 + Dart Sass 2.2)
+
+- **`Dart Sass: DEPRECATED [import]`** ×15 — the archived `hello-friend` theme uses Sass
+  `@import`, which Dart Sass 3.0 will remove. It lives in the read-only submodule (the
+  theme's final upstream commit, `05c4ecf "farewell"`), so the eventual fix is to vendor
+  the theme's SCSS into `assets/` and switch to `@use`, not to edit the submodule.
+
+### Older notes (Hugo 0.164.0)
 
 The build succeeds but emits two recurring warnings. Neither is a regression — don't
 "fix" them reflexively, but know what they mean:

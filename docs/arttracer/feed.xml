@@ -27,8 +27,8 @@ How do I trace an image?
 &lt;ol&gt;
 &lt;li&gt;Open ArtTracer and tap &lt;strong&gt;Photo Library&lt;/strong&gt; or &lt;strong&gt;Files&lt;/strong&gt;&lt;/li&gt;
 &lt;li&gt;Select the image you want to trace&lt;/li&gt;
-&lt;li&gt;Choose &lt;strong&gt;Normal&lt;/strong&gt; or &lt;strong&gt;AR-Assisted&lt;/strong&gt; tracing mode&lt;/li&gt;
-&lt;li&gt;Position your device above your tracing surface&lt;/li&gt;
+&lt;li&gt;Choose &lt;strong&gt;Camera Tracing&lt;/strong&gt;, &lt;strong&gt;AR Assisted&lt;/strong&gt; or &lt;strong&gt;Lightboard&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Position your device above your tracing surface (for Lightboard, lay paper on the screen instead)&lt;/li&gt;
 &lt;li&gt;Adjust the image opacity, scale, and position using gestures&lt;/li&gt;
 &lt;li&gt;Trace the image onto your surface&lt;/li&gt;
 &lt;/ol&gt;
