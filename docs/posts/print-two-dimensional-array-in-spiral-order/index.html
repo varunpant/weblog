@@ -13,7 +13,7 @@ Solution one. # def printSpiralTL(m,x1,y1,x2,y2): for i in range(x1,x2): print m
 </span><span class=theme-toggle><svg class="theme-toggler" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M22 41c10.4934.0 19-8.5066 19-19C41 11.5066 32.4934 3 22 3 11.5066 3 3 11.5066 3 22s8.5066 19 19 19zM7 22C7 13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22z"/></svg></span></span></span></header><div id=ta class=advert><ins class=adsbygoogle style=display:block data-ad-client=ca-pub-1110730152886910 data-ad-slot=7384719372 data-ad-format=auto data-full-width-responsive=true></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div><div class=content><article class=post><h1 class=post-title>print two-dimensional array in spiral order</h1><div class=post-meta><time class=post-date>2014-10-15
 </time><span class=post-author>— Varun Pant </span><span class=post-read-time>— 1 min read</span></div><span class=post-tags><a href=https://varunpant.com/tags/algorithm/>#algorithm</a>&nbsp;
 <a href=https://varunpant.com/tags/python/>#python</a>&nbsp;</span><div class=post-content><p>So I saw this problem in a book today about printing a 2d matrix in spiral order</p><p>Here are two solutions to it</p><h3 id=solution-one>Solution one.
-<a href=#solution-one class=h-anchor aria-hidden=true>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>printSpiralTL</span>(m,x1,y1,x2,y2):
+<a href=#solution-one class=h-anchor aria-hidden=true>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>printSpiralTL</span>(m,x1,y1,x2,y2):
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> i <span style=color:#f92672>in</span> range(x1,x2):
 </span></span><span style=display:flex><span>        print m[y1][i]
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>for</span> j <span style=color:#f92672>in</span> range(y1<span style=color:#f92672>+</span><span style=color:#ae81ff>1</span>,y2<span style=color:#f92672>+</span><span style=color:#ae81ff>1</span>):
@@ -40,7 +40,7 @@ Solution one. # def printSpiralTL(m,x1,y1,x2,y2): for i in range(x1,x2): print m
 </span></span><span style=display:flex><span>    [<span style=color:#ae81ff>7</span>, <span style=color:#ae81ff>8</span>, <span style=color:#ae81ff>9</span>, <span style=color:#ae81ff>1</span>]
 </span></span><span style=display:flex><span>        
 </span></span><span style=display:flex><span>    ]
-</span></span></code></pre></div><p>Output:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#ae81ff>1</span>
+</span></span></code></pre></div><p>Output:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#ae81ff>1</span>
 </span></span><span style=display:flex><span><span style=color:#ae81ff>2</span>
 </span></span><span style=display:flex><span><span style=color:#ae81ff>3</span>
 </span></span><span style=display:flex><span><span style=color:#ae81ff>4</span>
@@ -61,7 +61,7 @@ Solution one. # def printSpiralTL(m,x1,y1,x2,y2): for i in range(x1,x2): print m
 </span></span><span style=display:flex><span><span style=color:#ae81ff>4</span>
 </span></span><span style=display:flex><span><span style=color:#ae81ff>0</span>
 </span></span></code></pre></div><p>Here is another way</p><h3 id=solution-two-print---pop--transpose>Solution two (print - pop -Transpose).
-<a href=#solution-two-print---pop--transpose class=h-anchor aria-hidden=true>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>m <span style=color:#f92672>=</span> [
+<a href=#solution-two-print---pop--transpose class=h-anchor aria-hidden=true>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span>m <span style=color:#f92672>=</span> [
 </span></span><span style=display:flex><span>   
 </span></span><span style=display:flex><span>   [<span style=color:#ae81ff>1</span>, <span style=color:#ae81ff>2</span>, <span style=color:#ae81ff>3</span>, <span style=color:#ae81ff>4</span>], 
 </span></span><span style=display:flex><span>   [<span style=color:#ae81ff>5</span>, <span style=color:#ae81ff>6</span>, <span style=color:#ae81ff>7</span>, <span style=color:#ae81ff>8</span>],

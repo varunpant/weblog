@@ -10,100 +10,100 @@ Bubble Sort
 &lt;p&gt;&lt;a href="http://en.wikipedia.org/wiki/Bubble_sort"&gt;wiki&lt;/a&gt; &lt;img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Bubble-sort-example-300px.gif" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Bubble sort is perhaps the simplest of all sorting algorithms, the basic principle is to bubble up the largest (or the smallest) and then the second largest and then the third largest and so on. Each bubble takes the full sweep of the list, hence best-case, average-case as well as the worst-case performance are all O(n2)&lt;/p&gt;</description></item><item><title>reading and writing binary files in go lang</title><link>https://varunpant.com/posts/reading-and-writing-binary-files-in-go-lang/</link><pubDate>Tue, 29 Aug 2017 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/reading-and-writing-binary-files-in-go-lang/</guid><description>
 &lt;p&gt;Reading and writing binary files can often be fast and very efficient alternatives to csv. They obviously have their challenges, however in this post I intend to present a very basic example of saving models (struct) into binary file and later reading it.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;package main
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;import&lt;/span&gt; (
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;log&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;os&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;encoding/binary&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;bytes&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;math/rand&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;time&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;//&lt;/span&gt;this type represnts a record &lt;span style="color:#66d9ef"&gt;with&lt;/span&gt; three fields
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;type payload struct {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; One float32
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Two float64
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; Three uint32
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;func main() {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; writeFile()
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; readFile()
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;func readFile() {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; file, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Open(&lt;span style="color:#e6db74"&gt;&amp;#34;test.bin&amp;#34;&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; defer file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Close()
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; m &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; payload{}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;for&lt;/span&gt; i &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;; i &lt;span style="color:#f92672"&gt;&amp;lt;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;; i&lt;span style="color:#f92672"&gt;++&lt;/span&gt; {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; data &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; readNextBytes(file, &lt;span style="color:#ae81ff"&gt;16&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; buffer &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; bytes&lt;span style="color:#f92672"&gt;.&lt;/span&gt;NewBuffer(data)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; err &lt;span style="color:#f92672"&gt;=&lt;/span&gt; binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Read(buffer, binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;BigEndian, &lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;m)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(&lt;span style="color:#e6db74"&gt;&amp;#34;binary.Read failed&amp;#34;&lt;/span&gt;, err)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Println(m)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;func readNextBytes(file &lt;span style="color:#f92672"&gt;*&lt;/span&gt;os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;File, number int) []byte {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; bytes &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; make([]byte, number)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; \_, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Read(bytes)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; bytes
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;func writeFile() {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; file, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Create(&lt;span style="color:#e6db74"&gt;&amp;#34;test.bin&amp;#34;&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; defer file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Close()
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; r &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; rand&lt;span style="color:#f92672"&gt;.&lt;/span&gt;New(rand&lt;span style="color:#f92672"&gt;.&lt;/span&gt;NewSource(time&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Now()&lt;span style="color:#f92672"&gt;.&lt;/span&gt;UnixNano()))
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;for&lt;/span&gt; i &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;; i &lt;span style="color:#f92672"&gt;&amp;lt;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;; i&lt;span style="color:#f92672"&gt;++&lt;/span&gt; {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; s &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;payload{
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Float32(),
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Float64(),
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Uint32(),
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; var bin\_buf bytes&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Buffer
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Write(&lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;bin\_buf, binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;BigEndian, s)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;b &lt;span style="color:#f92672"&gt;:=&lt;/span&gt;bin\_buf&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Bytes()
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;l &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; len(b)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;fmt&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Println(l)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; writeNextBytes(file, bin\_buf&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Bytes())
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;func writeNextBytes(file &lt;span style="color:#f92672"&gt;*&lt;/span&gt;os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;File, bytes []byte) {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; \_, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Write(bytes)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex"&gt;&lt;span&gt;package main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;import&lt;/span&gt; (
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;log&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;os&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;encoding/binary&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;bytes&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;math/rand&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;time&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;//&lt;/span&gt;this type represnts a record &lt;span style="color:#66d9ef"&gt;with&lt;/span&gt; three fields
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;type payload struct {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; One float32
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; Two float64
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; Three uint32
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;func main() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; writeFile()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; readFile()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;func readFile() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; file, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Open(&lt;span style="color:#e6db74"&gt;&amp;#34;test.bin&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; defer file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Close()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; m &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; payload{}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;for&lt;/span&gt; i &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;; i &lt;span style="color:#f92672"&gt;&amp;lt;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;; i&lt;span style="color:#f92672"&gt;++&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; data &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; readNextBytes(file, &lt;span style="color:#ae81ff"&gt;16&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; buffer &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; bytes&lt;span style="color:#f92672"&gt;.&lt;/span&gt;NewBuffer(data)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; err &lt;span style="color:#f92672"&gt;=&lt;/span&gt; binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Read(buffer, binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;BigEndian, &lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;m)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(&lt;span style="color:#e6db74"&gt;&amp;#34;binary.Read failed&amp;#34;&lt;/span&gt;, err)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; fmt&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Println(m)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;func readNextBytes(file &lt;span style="color:#f92672"&gt;*&lt;/span&gt;os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;File, number int) []byte {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; bytes &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; make([]byte, number)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; \_, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Read(bytes)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;func writeFile() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; file, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Create(&lt;span style="color:#e6db74"&gt;&amp;#34;test.bin&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; defer file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Close()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; r &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; rand&lt;span style="color:#f92672"&gt;.&lt;/span&gt;New(rand&lt;span style="color:#f92672"&gt;.&lt;/span&gt;NewSource(time&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Now()&lt;span style="color:#f92672"&gt;.&lt;/span&gt;UnixNano()))
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;for&lt;/span&gt; i &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;; i &lt;span style="color:#f92672"&gt;&amp;lt;&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;; i&lt;span style="color:#f92672"&gt;++&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; s &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; &lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;payload{
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Float32(),
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Float64(),
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; r&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Uint32(),
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; var bin\_buf bytes&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Buffer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Write(&lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;bin\_buf, binary&lt;span style="color:#f92672"&gt;.&lt;/span&gt;BigEndian, s)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;b &lt;span style="color:#f92672"&gt;:=&lt;/span&gt;bin\_buf&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Bytes()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;l &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; len(b)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;//&lt;/span&gt;fmt&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Println(l)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; writeNextBytes(file, bin\_buf&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Bytes())
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;func writeNextBytes(file &lt;span style="color:#f92672"&gt;*&lt;/span&gt;os&lt;span style="color:#f92672"&gt;.&lt;/span&gt;File, bytes []byte) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; \_, err &lt;span style="color:#f92672"&gt;:=&lt;/span&gt; file&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Write(bytes)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; err &lt;span style="color:#f92672"&gt;!=&lt;/span&gt; nil {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; log&lt;span style="color:#f92672"&gt;.&lt;/span&gt;Fatal(err)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The code presented above will randomly populate 10 records of type payload and save it to a binary file, then it will read those 10 records as well.&lt;/p&gt;</description></item><item><title>How to read a csv file in go</title><link>https://varunpant.com/posts/how-to-read-a-csv-file-in-go/</link><pubDate>Tue, 30 Aug 2016 00:00:00 +0000</pubDate><guid>https://varunpant.com/posts/how-to-read-a-csv-file-in-go/</guid><description>
 &lt;p&gt;One of the most common task for a programmer is either to read or write a csv file&lt;/p&gt;
 &lt;h3 id="read-a-csv-file"&gt;
