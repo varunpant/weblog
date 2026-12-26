@@ -6,7 +6,7 @@ author = "Varun Pant"
 
 ## [ArtTracer](/arttracer)
 
-Camera overlay app for drawing and tracing. Overlay any image onto your live camera feed and trace directly onto paper, canvas, wood, or any surface. Supports AR-assisted tracing for larger surfaces.
+Trace any photo onto real paper, canvas, wood, or walls using Camera Trace, AR Tracing (locked to your paper in 3D), or built-in Lightboard mode — and open images directly from any app via the Share Sheet. No ads, no subscriptions, no shareware.
 
 Available on the [App Store](https://apps.apple.com/us/app/arttracer/id6758116898) | [More Info](/arttracer) | [Support](/arttracer/support) | [Privacy](/arttracer/privacy)
 

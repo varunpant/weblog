@@ -1,5 +1,6 @@
 +++
-title = "Art Tracer"
+title = "ArtTracer"
+seo_title = "ArtTracer: Art Trace & Draw — AR Camera Overlay & Lightbox for iPhone & iPad"
 date = "2025-04-12"
 author = "Varun Pant"
 type = "arttracer"
@@ -7,49 +8,72 @@ layout = "list"
 
 tagline = "Trace anything. Anywhere."
 tagline_html = "Trace anything.<br>Anywhere."
-subtitle = "Turn your iPhone or iPad into a precision tracing tool. Overlay any image on your live camera, lock it to the paper in AR, or turn your screen into a lightboard — then draw it onto paper, canvas, wood, walls, any surface."
+subtitle = "Turn your iPhone or iPad into a precision tracing studio. Overlay any photo on your live camera, lock it to your paper in AR, or turn your screen into a lightboard — then trace onto real paper, canvas, wood, or walls."
 overview_title = "No projector. No printing.<br>No complicated setup."
 
-description = "Art Tracer turns your iPhone, iPad or iPhone Duo into a precision tracing tool. Overlay any image on your live camera, lock it in AR, or trace straight off the screen with Lightboard. No projector, no printing, no monthly fee."
-keywords = ["art tracer", "tracing app", "trace image", "AR tracing", "lightboard", "light box", "drawing app", "sketch", "iPhone", "iPad", "iPhone Duo", "overlay image", "trace on paper", "mural", "tattoo stencil"]
-images = ["arttracer/media/og-cover.png"]
+description = "Trace any photo onto real paper with Camera Trace, AR Tracing, or Lightboard mode on iPhone and iPad. Open images from any app. No ads, no subscriptions, no shareware. App Store: https://apps.apple.com/us/app/arttracer/id6758116898"
+keywords = ["art trace", "art tracer", "arttracer", "tracing app", "trace image", "AR tracing", "camera overlay drawing", "lightboard", "lightbox", "camera lucida", "drawing app", "sketch", "iPhone", "iPad", "overlay image", "trace on paper", "mural", "tattoo stencil"]
+images = ["arttracer/media/arttracer-ar-camera-drawing-lightbox-ios-ipad-app.jpg"]
 appstore = "https://apps.apple.com/us/app/arttracer/id6758116898"
 
 [[steps]]
 n = "Step 01"
 title = "Pick an image"
-body = "Choose any photo from your library or Files — a portrait, a logo, a sketch."
+body = "Choose any photo from Photos, Files, or share straight from Safari, Pinterest, or any app with Open in ArtTracer."
 
 [[steps]]
 n = "Step 02"
 title = "Line it up"
-body = "It overlays on your live camera in real time. Pinch to scale, drag, rotate, dial in opacity."
+body = "Pinch to scale, drag, rotate, and dial in opacity over your live camera or paper — then tap lock so nothing shifts."
 
 [[steps]]
 n = "Step 03"
 title = "Trace with confidence"
-body = "Follow the guide onto your surface: through the camera, locked in AR, or straight off the screen with Lightboard."
+body = "Draw with real paper and pencil through Camera Trace, locked in 3D space with AR Tracing, or straight off the screen with Lightboard."
 
 [[modes]]
+badge = "Camera Trace"
+tone = "terracotta"
 title = "Camera mode.<br>Instant overlay."
-body = "Your image floats over the live camera feed. Pinch to resize, drag to reposition, rotate to angle it — and adjust opacity to see both the reference and your surface at once. Control the image and camera layers independently for a perfect line-up."
-img = "g_iphone_camera.jpg"
-alt = "Camera mode tracing on iPhone"
+body = "Your photo floats over the live camera feed. Pinch to resize, drag to reposition, rotate to angle it — and slide opacity to see both your reference and your pencil at once."
+img = "v4_iphone_1.jpg"
+w = 690
+h = 1500
+alt = "Camera Trace mode showing a portrait overlaid on paper on iPhone"
 rev = false
 
 [[modes]]
-title = "AR mode.<br>Locked to your world."
-body = "Place your image onto a real surface with augmented reality. Scale it, lock it in place, and trace with the reference anchored in 3D space — so it stays put as you move around. Ideal for large surfaces, murals and walls."
-img = "g_iphone_ar.jpg"
-alt = "AR mode tracing on iPhone"
+badge = "AR Tracing"
+tone = "mint"
+title = "AR mode.<br>Locked to your paper."
+body = "Anchor your reference onto a real sheet of paper, canvas, or wall with augmented reality. Lock it in place and move freely around your workspace while the drawing stays put."
+img = "v4_iphone_2.jpg"
+w = 690
+h = 1500
+alt = "AR Tracing mode locking a Mona Lisa line drawing to paper on iPhone"
 rev = true
 
 [[modes]]
-title = "Lightboard mode.<br>Your screen is the light box."
-body = "Size and turn your image, lock it, then lay thin paper on top and trace straight off the glass. Once locked, only the unlock button responds, so a stray touch can't move the picture. Set the brightness you need; the screen stays awake while you work."
-img = "g_iphone_lightboard.jpg"
-alt = "Lightboard mode on iPhone"
+badge = "Lightboard"
+tone = "sky"
+title = "Lightboard mode.<br>Your screen is the lightbox."
+body = "Size and rotate your image, tap lock, then lay paper right over your screen and trace off the glass. While locked, stray touches can't move the picture and the display stays awake."
+img = "v4_iphone_3.jpg"
+w = 690
+h = 1500
+alt = "Built-in Lightboard mode with brightness slider on iPhone"
 rev = false
+
+[[modes]]
+badge = "Share Extension"
+tone = "rose"
+title = "Open from<br>any app."
+body = "Found inspiration in Safari, Photos, Files, or Pinterest? Tap Share → Open in ArtTracer to jump straight onto the tracing canvas without cluttering your photo library."
+img = "v4_iphone_5.jpg"
+w = 690
+h = 1500
+alt = "iOS Share Sheet showing Open in ArtTracer action"
+rev = true
 
 [[uses]]
 emoji = "✏️"
@@ -77,46 +101,52 @@ emoji = "🛠️"
 label = "Crafts & DIY"
 
 [[gallery]]
-src = "v3_iphone_1.jpg"
-alt = "Trace anything on iPhone"
+src = "v4_iphone_1.jpg"
+w = 690
+h = 1500
+alt = "Trace anything with Camera Trace on iPhone"
 [[gallery]]
-src = "v3_iphone_2.jpg"
-alt = "AR locks the drawing to your paper"
+src = "v4_iphone_2.jpg"
+w = 690
+h = 1500
+alt = "AR Tracing locks the drawing to your paper"
 [[gallery]]
-src = "v3_iphone_3.jpg"
-alt = "Real paper, real pencil"
+src = "v4_iphone_3.jpg"
+w = 690
+h = 1500
+alt = "Built-in Lightboard mode on iPhone"
 [[gallery]]
-src = "v3_iphone_4.jpg"
-alt = "Lightboard mode on iPhone"
+src = "v4_iphone_4.jpg"
+w = 690
+h = 1500
+alt = "Real paper, real pencil tracing on iPhone"
 [[gallery]]
-src = "v3_iphone_5.jpg"
-alt = "Made for iPhone Duo"
+src = "v4_iphone_5.jpg"
+w = 690
+h = 1500
+alt = "Open in ArtTracer from any app via the iOS Share Sheet"
 [[gallery]]
-src = "v3_ipad_1.jpg"
-alt = "Trace anything on iPad"
+src = "v4_ipad_1.jpg"
+w = 900
+h = 1200
+alt = "Trace anything on iPad with real pencil and paper"
 [[gallery]]
-src = "v3_ipad_2.jpg"
-alt = "AR on iPad"
+src = "v4_ipad_2.jpg"
+w = 900
+h = 1200
+alt = "Built-in Lightboard mode on iPad"
 [[gallery]]
-src = "v3_ipad_3.jpg"
-alt = "Real pencil on iPad"
-[[gallery]]
-src = "v3_ipad_4.jpg"
-alt = "Lightboard mode on iPad"
-[[gallery]]
-src = "v3_duo_1.jpg"
-alt = "Lock and draw on iPhone Duo"
+src = "v4_ipad_3.jpg"
+w = 900
+h = 1200
+alt = "Big canvas mandala tracing detail on iPad"
 +++
 
-Art Tracer turns your iPhone or iPad into a powerful tracing tool. It overlays any
-image onto your live camera feed, letting you trace directly onto paper, canvas, wood,
-walls, or any surface — with no projector, no printing, and no complicated setup.
+ArtTracer turns your iPhone or iPad into a precision tracing tool. Overlay any photo onto
+your live camera feed, lock it onto paper or walls with AR Tracing, or turn your screen
+into a Lightboard — with no projector, no printing, no ads, no subscriptions, and no shareware.
 
-Choose an image from your Photo Library or Files, line it up over your surface with
-pinch, drag, rotate and opacity controls, and trace with confidence. Use **Camera mode**
-to float the reference over the live feed, **AR mode** to lock it onto a real surface
-in 3D space for larger work like murals and walls, or **Lightboard mode** to turn your
-screen into a light box and trace straight off the glass. On iPhone Duo, the controls sit
-in the side column of the front screen; unfold for the full canvas.
+Choose an image from Photos, Files, or share directly from any app using **Open in ArtTracer**.
+Line it up with pinch, drag, rotate, and opacity controls, tap lock, and trace with confidence.
 
 [Support & FAQ](/arttracer/support/) · [Privacy Policy](/arttracer/privacy/)

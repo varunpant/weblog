@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ .Title }} — {{ .Params.tagline }}</title>
+  <title>{{ .Params.seo_title | default (printf "%s — %s" .Title .Params.tagline) }}</title>
   <meta name="description" content="{{ (.Description | default .Summary) | plainify }}">
   {{ with .Keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
   <meta name="robots" content="index,follow">
@@ -15,15 +15,16 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.Title }}">
-  <meta property="og:title" content="{{ .Title }} — {{ .Params.tagline }}">
+  <meta property="og:title" content="{{ .Params.seo_title | default (printf "%s — %s" .Title .Params.tagline) }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   {{ with $ogimg }}<meta property="og:image" content="{{ . }}">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">{{ end }}
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ArtTracer — Camera Trace, AR Tracing, and Lightboard app for iPhone and iPad. No Ads, No Subscriptions, No Shareware.">{{ end }}
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ .Title }} — {{ .Params.tagline }}">
+  <meta name="twitter:title" content="{{ .Params.seo_title | default (printf "%s — %s" .Title .Params.tagline) }}">
   <meta name="twitter:description" content="{{ .Description }}">
   {{ with $ogimg }}<meta name="twitter:image" content="{{ . }}">{{ end }}
 
@@ -32,10 +33,11 @@
   {{ $ld := dict
       "@context" "https://schema.org"
       "@type" "SoftwareApplication"
-      "name" .Title
-      "operatingSystem" "iOS, iPadOS"
+      "name" "ArtTracer: Art Trace & Draw"
+      "operatingSystem" "iOS 18+, iPadOS 18+"
       "applicationCategory" "GraphicsApplication"
       "description" (.Description | default .Summary | plainify)
+      "featureList" "Camera Trace Overlay, AR Paper Lock Tracing, Built-in Lightboard Mode, Open in ArtTracer Share Extension, No Ads, No Subscriptions"
       "url" .Permalink
       "downloadUrl" .Params.appstore
       "author" (dict "@type" "Person" "name" (.Params.author | default "Varun Pant"))

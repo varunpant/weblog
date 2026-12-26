@@ -4,10 +4,10 @@
 
 <nav class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="{{ (print $m "icon.svg") | relURL }}" alt="Art Tracer icon">Art Tracer</a>
+    <a class="brand" href="#top"><img src="{{ (print $m "icon.svg") | relURL }}" alt="ArtTracer icon" width="26" height="26">ArtTracer</a>
     <div class="navlinks">
       <a href="#overview">Overview</a>
-      <a href="#modes">Three modes</a>
+      <a href="#modes">Modes</a>
       <a href="#ipad">iPad</a>
       <a href="#uses">Use cases</a>
       <a href="#gallery">Gallery</a>
@@ -18,9 +18,19 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow">Art Tracer</div>
+    <div class="eyebrow">ArtTracer · iPhone &amp; iPad</div>
     <h1>{{ .Params.tagline_html | default .Params.tagline | safeHTML }}</h1>
     <p class="sub">{{ .Params.subtitle }}</p>
+    <div class="trust-pill" aria-label="App Store highlights">
+      <span>No Ads</span><span class="dot dot-t" aria-hidden="true">·</span>
+      <span>No Subscriptions</span><span class="dot dot-m" aria-hidden="true">·</span>
+      <span>No Shareware</span>
+    </div>
+    <div class="mode-chips">
+      <span class="chip chip-t">Camera Trace</span>
+      <span class="chip chip-m">AR Tracing</span>
+      <span class="chip chip-s">Lightboard</span>
+    </div>
     <div class="cta">
       <a class="asbadge" href="{{ $appstore }}"><img src="{{ (print $m "download-on-the-app-store.svg") | relURL }}" alt="Download on the App Store" width="162" height="54"></a>
       <a class="textlink" href="#overview">See how it works&nbsp;↓</a>
@@ -29,22 +39,25 @@
   <div class="hero-stage">
     <div class="glow"></div>
     <div class="phone">
-      <div class="notch"></div>
       <div class="screen">
-        <video src="{{ (print $m "iphone_preview.mp4") | relURL }}" autoplay muted loop playsinline poster="{{ (print $m "poster_iphone.jpg") | relURL }}"></video>
+        <video id="hero-vid" src="{{ (print $m "iphone_preview.mp4") | relURL }}" autoplay muted loop playsinline width="540" height="1170" poster="{{ (print $m "poster_iphone.jpg") | relURL }}"></video>
       </div>
+      <button class="vid-toggle" type="button" data-video="hero-vid" aria-label="Pause outline tracing preview">Pause</button>
     </div>
   </div>
 </header>
 
 <section class="band-dark" id="overview">
   <div class="wrap center">
-    <div class="kicker" style="color:var(--yellow)">The simplest way to trace</div>
+    <div class="kicker kicker-warm">The simplest way to trace</div>
     <h2>{{ .Params.overview_title | default "No projector. No printing." | safeHTML }}</h2>
     <div class="props">
       {{ range .Params.steps }}
       <div class="prop"><div class="n">{{ .n }}</div><h3>{{ .title }}</h3><p>{{ .body }}</p></div>
       {{ end }}
+    </div>
+    <div class="studio-banner">
+      <img src="{{ (print $m "arttracer-header-showcase.jpg") | relURL }}" alt="ArtTracer Camera Trace, AR Tracing, and Lightboard across iPhone and iPad" width="1600" height="686" loading="lazy">
     </div>
   </div>
 </section>
@@ -53,31 +66,37 @@
   <div class="wrap center">
     <div class="kicker">Three ways to trace</div>
     <h2>Three modes. One simple tool.</h2>
-    <p class="lede">Float your reference over the camera, lock it into the real world with AR, or trace straight off the screen with Lightboard. Whatever you're making, there's a mode for it.</p>
+    <p class="lede">Float your reference over the camera, lock it onto your paper with AR, or trace straight off the glass with Lightboard — and open images from any app.</p>
   </div>
   {{ range $i, $mode := .Params.modes }}
-  <div class="wrap" style="margin-top:{{ cond (eq $i 0) "80px" "110px" }}">
+  <div class="wrap" style="margin-top:{{ cond (eq $i 0) "80px" "108px" }}">
     <div class="feature{{ if $mode.rev }} rev{{ end }}">
       <div class="copy">
+        {{ with $mode.badge }}<span class="mode-tag tone-{{ $mode.tone | default "terracotta" }}">{{ . }}</span>{{ end }}
         <h2>{{ $mode.title | safeHTML }}</h2>
         <p>{{ $mode.body }}</p>
       </div>
-      <div class="media"><div class="card-tilt"><img src="{{ (print $m $mode.img) | relURL }}" alt="{{ $mode.alt }}" loading="lazy"></div></div>
+      <div class="media">
+        <div class="card-tilt" data-tilt>
+          <img src="{{ (print $m $mode.img) | relURL }}" alt="{{ $mode.alt }}" width="{{ $mode.w }}" height="{{ $mode.h }}" loading="lazy">
+        </div>
+      </div>
     </div>
   </div>
   {{ end }}
 </section>
 
-<section class="band-dark" id="ipad" style="background:#111113">
+<section class="band-dark" id="ipad" style="background:#171311">
   <div class="wrap center">
-    <div class="kicker" style="color:var(--yellow)">Made for iPhone, iPad &amp; iPhone Duo</div>
+    <div class="kicker kicker-warm">Made for iPhone &amp; iPad</div>
     <h2>A bigger canvas,<br>on iPad.</h2>
-    <p class="lede" style="color:#a1a1a6">iPad gives you a larger working view and the same precise controls. On iPhone Duo, the controls sit in the side column of the front screen, and unfolding gives you the full canvas. Adaptive layouts keep everything looking right on every screen size.</p>
+    <p class="lede" style="color:#b8ada5">iPad gives you a larger working surface with the exact same gesture, lock, and opacity controls — ideal for detailed portraits, mandalas, and larger sheets of paper.</p>
     <div class="ipad-wrap">
       <div class="pad">
         <div class="screen">
-          <video src="{{ (print $m "ipad_preview.mp4") | relURL }}" autoplay muted loop playsinline poster="{{ (print $m "poster_ipad.jpg") | relURL }}"></video>
+          <video id="ipad-vid" src="{{ (print $m "ipad_preview.mp4") | relURL }}" loading="lazy" preload="metadata" autoplay muted loop playsinline width="720" height="960" poster="{{ (print $m "poster_ipad.jpg") | relURL }}"></video>
         </div>
+        <button class="vid-toggle" type="button" data-video="ipad-vid" aria-label="Pause iPad outline tracing preview">Pause</button>
       </div>
     </div>
   </div>
@@ -89,22 +108,22 @@
     <h2>Built for every kind of maker.</h2>
     <div class="uses">
       {{ range .Params.uses }}
-      <div class="use"><div class="emoji">{{ .emoji }}</div><span>{{ .label }}</span></div>
+      <div class="use"><div class="emoji" aria-hidden="true">{{ .emoji }}</div><span>{{ .label }}</span></div>
       {{ end }}
     </div>
   </div>
 </section>
 
-<section class="band-dark" id="gallery" style="background:#0f0f11;padding-bottom:120px">
+<section class="band-dark" id="gallery" style="background:#13100e;padding-bottom:120px">
   <div class="wrap center" style="padding-bottom:10px">
-    <div class="kicker" style="color:var(--yellow)">A closer look</div>
+    <div class="kicker kicker-warm">A closer look</div>
     <h2>See it in action.</h2>
   </div>
   <div class="carousel">
     <button class="car-btn prev" type="button" aria-label="Previous picture">‹</button>
     <div class="gallery" tabindex="0" aria-label="Gallery">
       {{ range .Params.gallery }}
-      <div class="shot"><img src="{{ (print $m .src) | relURL }}" alt="{{ .alt }}" loading="lazy"></div>
+      <div class="shot"><img src="{{ (print $m .src) | relURL }}" alt="{{ .alt }}" width="{{ .w }}" height="{{ .h }}" loading="lazy"></div>
       {{ end }}
     </div>
     <button class="car-btn next" type="button" aria-label="Next picture">›</button>
@@ -112,29 +131,70 @@
   </div>
   <script>
   (function () {
-    var g = document.querySelector('.carousel .gallery'); if (!g) return;
-    var shots = [].slice.call(g.querySelectorAll('.shot'));
-    var dots = document.querySelector('.car-dots'), cur = 0;
-    shots.forEach(function (s, i) {
-      var d = document.createElement('button'); d.type = 'button';
-      d.setAttribute('aria-label', 'Picture ' + (i + 1));
-      if (i === 0) d.className = 'on';
-      d.onclick = function () { go(i); }; dots.appendChild(d);
+    /* Carousel */
+    var g = document.querySelector('.carousel .gallery');
+    if (g) {
+      var shots = [].slice.call(g.querySelectorAll('.shot'));
+      var dots = document.querySelector('.car-dots'), cur = 0;
+      shots.forEach(function (s, i) {
+        var d = document.createElement('button'); d.type = 'button';
+        d.setAttribute('aria-label', 'Picture ' + (i + 1));
+        if (i === 0) d.className = 'on';
+        d.onclick = function () { go(i); }; dots.appendChild(d);
+      });
+      function go(i) {
+        i = Math.max(0, Math.min(shots.length - 1, i)); var s = shots[i];
+        g.scrollTo({ left: s.offsetLeft - (g.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+      }
+      function mark() {
+        var mid = g.scrollLeft + g.clientWidth / 2, best = 0, bd = 1e9;
+        shots.forEach(function (s, i) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+        cur = best; [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cur); });
+      }
+      document.querySelector('.car-btn.prev').onclick = function () { go(cur - 1); };
+      document.querySelector('.car-btn.next').onclick = function () { go(cur + 1); };
+      g.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+      window.addEventListener('resize', mark); window.addEventListener('load', mark);
+      g.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', mark); }); mark();
+    }
+
+    /* Accessible video Pause/Play + reduced-motion sync */
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncBtn(v, b) {
+      if (!v || !b) return;
+      b.textContent = v.paused ? 'Play' : 'Pause';
+      b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' outline tracing preview');
+    }
+    document.querySelectorAll('.vid-toggle').forEach(function (b) {
+      var v = document.getElementById(b.getAttribute('data-video'));
+      if (!v) return;
+      if (rm.matches) { v.removeAttribute('autoplay'); v.pause(); }
+      syncBtn(v, b);
+      b.addEventListener('click', function () {
+        if (v.paused) { v.play().catch(function () {}); } else { v.pause(); }
+        syncBtn(v, b);
+      });
+      v.addEventListener('play', function () { syncBtn(v, b); });
+      v.addEventListener('pause', function () { syncBtn(v, b); });
     });
-    function go(i) {
-      i = Math.max(0, Math.min(shots.length - 1, i)); var s = shots[i];
-      g.scrollTo({ left: s.offsetLeft - (g.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+
+    /* Balanced 3D pointer tilt on feature cards (motion-safe & fine pointer only) */
+    if (!rm.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach(function (card) {
+        var baseRot = card.closest('.feature.rev') ? 2.5 : -2.5;
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          var ry = (x * 20).toFixed(2);
+          var rx = (-y * 14).toFixed(2);
+          card.style.transform = 'perspective(1100px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px) scale(1.02)';
+        });
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = 'rotate(' + baseRot + 'deg)';
+        });
+      });
     }
-    function mark() {
-      var mid = g.scrollLeft + g.clientWidth / 2, best = 0, bd = 1e9;
-      shots.forEach(function (s, i) { var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      cur = best; [].forEach.call(dots.children, function (d, i) { d.classList.toggle('on', i === cur); });
-    }
-    document.querySelector('.car-btn.prev').onclick = function () { go(cur - 1); };
-    document.querySelector('.car-btn.next').onclick = function () { go(cur + 1); };
-    g.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
-    window.addEventListener('resize', mark); window.addEventListener('load', mark);
-    g.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', mark); }); mark();
   })();
   </script>
 </section>
@@ -142,14 +202,14 @@
 <section class="finalcta">
   <div class="wrap">
     <h2>Start tracing today.</h2>
-    <p class="lede">No monthly fee. No projector, no printing — just your device and your imagination.</p>
+    <p class="lede">No ads, no subscriptions, no shareware — just your iPhone or iPad, real paper, and a pencil.</p>
     <a class="asbadge" href="{{ $appstore }}"><img src="{{ (print $m "download-on-the-app-store.svg") | relURL }}" alt="Download on the App Store" width="162" height="54"></a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="brand" style="font-size:14px"><img src="{{ (print $m "icon.svg") | relURL }}" style="width:22px;height:22px;border-radius:6px" alt="">Art Tracer</div>
+    <div class="brand" style="font-size:14px"><img src="{{ (print $m "icon.svg") | relURL }}" style="width:22px;height:22px;border-radius:6px" alt="" width="22" height="22">ArtTracer</div>
     <div class="flinks">
       <a href="{{ "arttracer/support/" | relURL }}">Support &amp; FAQ</a>
       <a href="{{ "arttracer/privacy/" | relURL }}">Privacy Policy</a>
