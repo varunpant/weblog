@@ -10,6 +10,12 @@ Trace any photo onto real paper, canvas, wood, or walls using Camera Trace, AR T
 
 Available on the [App Store](https://apps.apple.com/us/app/arttracer/id6758116898) | [More Info](/arttracer) | [Support](/arttracer/support) | [Privacy](/arttracer/privacy)
 
+## [DrawLoomis](https://drawloomis.com/)
+
+Copy portraits and landscapes from your own photos. Put a head construction guide or a numbered grid over the picture, turn it into line art, or see its lights and darks in a few flat steps. Then print it to real size, from A6 to A1. Everything happens on your iPhone or iPad.
+
+Available on the [App Store](https://apps.apple.com/app/id6757978345) | [App Page](https://drawloomis.com/) | [Support](https://drawloomis.com/support) | [Privacy](https://drawloomis.com/privacy)
+
 ## [Bhagavad Gita](https://vedapuran.com/gita/)
 
 The whole Bhagavad Gita — all 701 verses, all 18 chapters — in the original Sanskrit, with translation, meaning and every word explained, in Hindi and English. Search offline, bookmark what speaks to you, and keep your own progress. Free, with no account, no ads and no tracking.
